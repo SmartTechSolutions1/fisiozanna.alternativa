@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #0A1634;
+  --color-navy-900: #10214B;
+  --color-navy-800: #182F66;
+  --color-navy-700: #254180;
+  --color-navy-100: #E6EBF5;
+  --color-navy-50: #F3F6FB;
+
+  --color-lime-600: #4B7018;
+  --color-lime-500: #6E9F29;
+  --color-lime-400: #8BC236;
+  --color-lime-300: #A5D557;
+  --color-lime-100: #ECF5DA;
+  --color-lime-50: #F4FAEA;
+
+  --color-sky-soft: #EAF5FC;
+  --color-sky-brand: #3A8FD6;
+  --color-sun-soft: #FFF6E0;
+  --color-sun-brand: #F2A918;
+  --color-coral-soft: #FFF0EC;
+  --color-coral-brand: #E86A58;
+  --color-lavender-soft: #F3EFFE;
+
+  --color-mist: #F7F8F6;
+  --color-hairline: #E2E6E1;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-2deg);
+  }
+}
+
+@keyframes blobMorph {
+  0%, 100% {
+    border-radius: 46% 54% 48% 52% / 44% 42% 58% 56%;
+  }
+  33% {
+    border-radius: 52% 48% 43% 57% / 49% 46% 54% 51%;
+  }
+  66% {
+    border-radius: 44% 56% 53% 47% / 46% 52% 48% 54%;
+  }
+}
+
+@keyframes panelPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes imageZoomIn {
+  0% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes faqExpand {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-navy-900);
+    background-color: #ffffff;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime-500);
+    outline-offset: 2px;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+
+.animate-panel-pop {
+  animation: panelPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-image-zoom {
+  animation: imageZoomIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-faq-expand {
+  animation: faqExpand 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.blob-frame {
+  border-radius: 46% 54% 48% 52% / 44% 42% 58% 56%;
+  animation: blobMorph 12s ease-in-out infinite;
+}
+
+.blob-frame-alt {
+  border-radius: 56% 44% 52% 48% / 48% 56% 44% 52%;
+  animation: blobMorph 15s ease-in-out infinite reverse;
+}
+
+/* Bidirectional scroll-reveal base & directional states */
+.scroll-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal[data-variant="up"] {
+  transform: translate3d(0, 34px, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant="down"] {
+  transform: translate3d(0, -34px, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant="left"] {
+  transform: translate3d(-40px, 0, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant="right"] {
+  transform: translate3d(40px, 0, 0) scale(0.975);
+}
+
+.scroll-reveal[data-variant="zoom"] {
+  transform: translate3d(0, 20px, 0) scale(0.92);
+}
+
+.scroll-reveal[data-variant="flip"] {
+  transform: perspective(900px) translate3d(0, 28px, 0) rotateX(8deg) scale(0.96);
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Scroll-linked parallax GPU layer */
+.scroll-parallax {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-panel-pop,
+  .animate-image-zoom,
+  .animate-faq-expand,
+  .blob-frame,
+  .blob-frame-alt {
+    animation: none !important;
+  }
+  .scroll-reveal,
+  .scroll-reveal[data-variant] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-parallax {
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

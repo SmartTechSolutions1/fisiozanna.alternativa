@@ -1,0 +1,6 @@
+{
+  "name": "Fisiozanna — Centro Integral de Desarrollo Neurológico Pediátrico",
+  "description": "Sitio web oficial de Fisiozanna en Puebla. Más de 15 años de experiencia en neurorehabilitación y neurohabilitación pediátrica centrada en la familia, con protocolos intensivos, PediaSuit y atención multi-terapeuta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
